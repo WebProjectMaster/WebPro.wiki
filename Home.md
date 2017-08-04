@@ -40,9 +40,22 @@ http://94.130.27.143:2400/api/person_page_rank/(?P<PersonID>\d+)/(?P<PageID>\d+)
 http://94.130.27.143:2400/api/stat/common/(?P<site>\d+) -> Вывод общей статистики конкретного сайта по pk(site).  Пример : /api/stat/common/1 . Дорабатываются права доступа и тд.
 http://94.130.27.143:2400/api/stat/period/(?P<site>\d+)/(?P<person>\d+)/(?P<date_from>\d{4}-\d{1,2}-\d{1,2})/(?P<date_to>\d{4}-\d{1,2}-\d{1,2})$ -> Вывод ежедневной статистики с учётом сайта, личности и дат.Пример: /api/stat/period/siteID/personID/date-from/date_to или /api/stat/period/1/1/2017-07-23/2017-09-01 . Дорабатываются права доступа и тд.
 
+## Аутентификация
+
+Для тестирования используется HTTPie — a command line HTTP client
+
+Установка: pip install httpie
+
+Получение токена: http POST /api-token-auth/ username=<username> password=<password>
+
+Запрос с аутентификацией по токену: http /api/sites/ Authorization:"Token <token>" -v - запрос с передачей заголовка "Authorization" со значением "Token " (через пробел)
+
+Запрос с простой аутентификацеий (Basic auth): http /api/sites/ Authorization:"Basic dXNlcjE6MQ==" -v - запрос с передачей заголовка "Authorization" со значением "Basic <пара username:password, закодированная в base64>"
+
 http://94.130.27.143:2400/api-auth/login -> Авторизация через браузер
 http://94.130.27.143:2400/api-auth/logout -> Выход через браузер
-http://94.130.27.143:2400/api-token-auth/ ->
+
+## Регистрация
 http://94.130.27.143:2400/api/registration/ -> Регистрация пользователя, доступная всем
 
 http://94.130.27.143:2400/api/registration-admin/ - > Регистрация администратора, доступная лишь администратору.
