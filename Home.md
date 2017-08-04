@@ -55,6 +55,7 @@ http://94.130.27.143:2400/api/stat/period/(?P<site>\d+)/(?P<person>\d+)/(?P<date
 Запрос с простой аутентификацеий (Basic auth): http /api/sites/ Authorization:"Basic dXNlcjE6MQ==" -v - запрос с передачей заголовка "Authorization" со значением "Basic <пара username:password, закодированная в base64>"
 
 http://94.130.27.143:2400/api-auth/login -> Авторизация через браузер
+
 http://94.130.27.143:2400/api-auth/logout -> Выход через браузер
 
 ## Регистрация
