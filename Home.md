@@ -69,9 +69,6 @@ http://94.130.27.143:2400/api/registration/ -> Регистрация польз
 http://94.130.27.143:2400/api/registration-admin/ - > Регистрация администратора, доступная лишь администратору.
 [1](https://github.com/aleoreh/WebPro/wiki/Password-reset)
 
-Для работы требуется установка Djoser:
-
-`$ pip install -U djoser`
 
 ## Запрос на восстановление пароля
 
